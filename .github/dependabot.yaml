@@ -21,48 +21,29 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "08:00"
-    groups:
-      runtime-libs:
-        patterns:
-          - "gradle-wrapper"
-          - "io.ktor:*"
-          - "org.jetbrains.kotlin:*"
-          - "io.github.oshai:*"
-          - "org.jetbrains.kotlinx*"
-          - "ch.qos.logback:*"
-          - "org.apache.*"
-          - "com.fasterxml.jackson*"
-          - "com.github.ben-manes.caffeine:*"
-          - "com.auth0:*"
-          - "com.nimbusds:*"
-          - "io.netty:*"
-          - "tools.jackson.core:*"
-        update-types:
-          - "minor"
-          - "patch"
-
-      test-libs:
-        patterns:
-          - "io.kotest:*"
-          - "io.mockk:*"
-          - "org.junit.platform:*"
-          - "org.junit.jupiter:*"
-
-      plugins-libs:
-        patterns:
-          - "org.jetbrains.kotlin.jvm*"
-          - "org.jetbrains.kotlin.plugin*"
-        update-types:
-          - "minor"
-          - "patch"
-      gradle-major:
-        patterns:
-          - "*"
-        update-types:
-          - "major"
-
     labels:
       - gradle-dependency
       - tms-backend
     cooldown:
-      default-days: 7
+      default-days: 3
+    groups:
+      libs-minor:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "gradle-wrapper"
+        update-types:
+          - "minor"
+          - "patch"
+
+      libs-major:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "gradle-wrapper"
+        update-types:
+          - "major"
+
+      gradle-wrapper:
+        patterns:
+          - "gradle-wrapper"
